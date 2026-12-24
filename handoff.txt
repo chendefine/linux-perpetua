@@ -1,0 +1,77 @@
+Kernel range 0xa0080000 0xa3330000
+ai2202 and erhai self-checks use representative RAM ranges, not readings from those devices.
+ai2202         lemonadep      2 expected=2 PASS
+aston          lemonadep      2 expected=2 PASS
+barbet         lemonadep      2 expected=2 PASS
+cheetah        lemonadep      2 expected=2 PASS
+enchilada      lemonadep      2 expected=2 PASS
+erhai          lemonadep      2 expected=2 PASS
+gts7xllite     lemonadep      2 expected=2 PASS
+hawao          lemonadep      2 expected=2 PASS
+iceland        lemonadep      2 expected=2 PASS
+infiniti       lemonadep      2 expected=2 PASS
+instantnoodle  lemonadep      2 expected=2 PASS
+ivan           lemonadep      2 expected=2 PASS
+lavender       lemonadep      2 expected=2 PASS
+lemonade       lemonadep      2 expected=2 PASS
+lemonadep      lemonadep      0 expected=0 memory: 11 ranges, 27 reservations initrd=ok marker=ok slot=_a PASS
+liuqin         lemonadep      2 expected=2 PASS
+nx809j         lemonadep      2 expected=2 PASS
+oriole         lemonadep      2 expected=2 PASS
+p3mini         lemonadep      2 expected=2 PASS
+pissarro       lemonadep      2 expected=2 PASS
+pong           lemonadep      2 expected=2 PASS
+pudding        lemonadep      2 expected=2 PASS
+roadstr        lemonadep      2 expected=2 PASS
+rtwo           lemonadep      2 expected=2 PASS
+tb373fu        lemonadep      2 expected=2 PASS
+vili           lemonadep      2 expected=2 PASS
+ai2202         original       2 expected=2 PASS
+aston          original       2 expected=2 PASS
+barbet         original       2 expected=2 PASS
+cheetah        original       2 expected=2 PASS
+enchilada      original       2 expected=2 PASS
+erhai          original       2 expected=2 PASS
+gts7xllite     original       2 expected=2 PASS
+hawao          original       2 expected=2 PASS
+iceland        original       2 expected=2 PASS
+infiniti       original       2 expected=2 PASS
+instantnoodle  original       2 expected=2 PASS
+ivan           original       2 expected=2 PASS
+lavender       original       2 expected=2 PASS
+lemonade       original       2 expected=2 PASS
+lemonadep      original       0 expected=0 memory: 11 ranges, 27 reservations initrd=ok marker=ok slot=_a PASS
+liuqin         original       2 expected=2 PASS
+nx809j         original       2 expected=2 PASS
+oriole         original       2 expected=2 PASS
+p3mini         original       2 expected=2 PASS
+pissarro       original       2 expected=2 PASS
+pong           original       2 expected=2 PASS
+pudding        original       2 expected=2 PASS
+roadstr        original       2 expected=2 PASS
+rtwo           original       2 expected=2 PASS
+tb373fu        original       2 expected=2 PASS
+vili           original       2 expected=2 PASS
+lemonadep      ai2202         2 expected=2 PASS
+lemonadep      lemonade       2 expected=2 PASS
+lemonadep      erhai          2 expected=2 PASS
+lemonadep      infiniti       2 expected=2 PASS
+lemonadep      rtwo           2 expected=2 PASS
+lemonadep      oriole         2 expected=2 PASS
+lemonadep      redfin         2 expected=2 PASS
+ai2202         ai2202         0 expected=0 memory: 10 ranges, 33 reservations PASS
+lemonade       lemonade       0 expected=0 memory: 9 ranges, 27 reservations PASS
+erhai          erhai          0 expected=0 memory: 14 ranges, 43 reservations PASS
+infiniti       infiniti       0 expected=0 memory: 20 ranges, 50 reservations PASS
+rtwo           rtwo           0 expected=0 memory: 14 ranges, 36 reservations PASS
+oriole         oriole         0 expected=0 memory: 9 ranges, 24 reservations PASS
+Byte-identical handoff output with original and redacted stock tree.
+Results 65 pass
+
+Synthetic other compatible 2 expected 2
+Synthetic other model 2 expected 2
+Synthetic other project 2 expected 2
+Synthetic project with suffix 2 expected 2
+Synthetic no project 2 expected 2
+Synthetic slot B 0 expected 0
+Slot B forwarded, project selector removed, marker present

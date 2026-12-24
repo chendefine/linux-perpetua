@@ -1,0 +1,137 @@
+LE2120 on linux-perpetua, incremental check of the PR
+base a3529d72955eec82e497a3000c3a529bf252907b
+head cf91237e0cea2019e6e3d8ee6b1f661fa7442472
+ARCH=arm64 LLVM=1 LOCALVERSION=-devices111-lemonadep
+clang and LLD 23.1.7, dt-schema 2026.12
+
+$ devices/config lemonadep OBJDIR
+[exit 0, no output]
+$ make -j6 O=OBJDIR Image modules dtbs
+make[1]: Entering directory 'OBJDIR'
+  DESCEND bpf/resolve_btfids
+  DTC     arch/arm64/boot/dts/qcom/sm8350-oneplus-lemonade.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8350-oneplus-lemonadep.dtb
+make[2]: Nothing to be done for 'dtbs'.
+  CC      OBJDIR/tools/bpf/resolve_btfids/libsubcmd/exec-cmd.o
+  CC      OBJDIR/tools/bpf/resolve_btfids/libsubcmd/help.o
+  CC      OBJDIR/tools/bpf/resolve_btfids/libsubcmd/pager.o
+  CC      OBJDIR/tools/bpf/resolve_btfids/libsubcmd/parse-options.o
+  CC      OBJDIR/tools/bpf/resolve_btfids/libsubcmd/run-command.o
+  CC      OBJDIR/tools/bpf/resolve_btfids/libsubcmd/sigchain.o
+  CC      OBJDIR/tools/bpf/resolve_btfids/libsubcmd/subcmd-config.o
+  LD      OBJDIR/tools/bpf/resolve_btfids/libsubcmd/libsubcmd-in.o
+  AR      OBJDIR/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+  HOSTCC  OBJDIR/tools/bpf/resolve_btfids/main.o
+  HOSTCC  OBJDIR/tools/bpf/resolve_btfids/rbtree.o
+  HOSTCC  OBJDIR/tools/bpf/resolve_btfids/zalloc.o
+  HOSTCC  OBJDIR/tools/bpf/resolve_btfids/string.o
+  HOSTCC  OBJDIR/tools/bpf/resolve_btfids/ctype.o
+  HOSTCC  OBJDIR/tools/bpf/resolve_btfids/str_error_r.o
+  HOSTLD  OBJDIR/tools/bpf/resolve_btfids/resolve_btfids-in.o
+  LINK     resolve_btfids
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  UPD     init/utsversion-tmp.h
+  CC      init/version.o
+  AR      usr/built-in.a
+  AR      init/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST Module.symvers
+  GEN     .builtin-dtbs-list
+  WRAP    .builtin-dtbs.S
+  AS      .builtin-dtbs.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  BTF     .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  BTFIDS  vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+make[1]: Leaving directory 'OBJDIR'
+[exit 0]
+$ make -j6 O=OBJDIR $(sed -n 's/^CONFIG_BUILTIN_DTB_NAME="\(.*\)"/\1.dtb/p' devices/*/kernel.config)
+make[1]: Entering directory 'OBJDIR'
+make[1]: Leaving directory 'OBJDIR'
+[exit 0]
+$ devices/check lemonadep OBJDIR a3529d72955eec82e497a3000c3a529bf252907b
+ok    devices/lemonadep/device
+ok    device: name
+ok    device: vendor
+ok    device: soc
+ok    device: boot
+ok    arch/arm64/configs/qcom.config
+ok    arch/arm64/configs/sm8350.config
+ok    devices/lemonadep/kernel.config
+ok    boot chain devices/boot/android-gki
+ok    kernel.config sets CONFIG_BUILTIN_DTB_NAME
+ok    arch/arm64/boot/dts/qcom/sm8350-oneplus-lemonadep.dts
+ok    arch/arm64/boot/dts/qcom/Makefile builds sm8350-oneplus-lemonadep.dtb
+ok    OBJDIR/.config
+ok    OBJDIR/.config holds every fragment value
+ok    OBJDIR/arch/arm64/boot/dts/qcom/sm8350-oneplus-lemonadep.dtb
+ok    root compatible
+ok    "oneplus,lemonadep" is documented
+ok    dt-schema: no findings beyond devices/lemonadep/dt-schema.known
+ok    /chosen/bootargs
+ok    /chosen/fdt-handoff
+ok    fdt-handoff: stock-compatible
+ok    fdt-handoff: stock-model or stock-bootargs
+ok    identity differs from ai2202
+ok    identity differs from aston
+ok    identity differs from barbet
+ok    identity differs from cheetah
+ok    identity differs from enchilada
+ok    identity differs from erhai
+ok    identity differs from gts7xllite
+ok    identity differs from hawao
+ok    identity differs from iceland
+ok    identity differs from infiniti
+ok    identity differs from instantnoodle
+ok    identity differs from ivan
+ok    identity differs from lavender
+ok    identity differs from lemonade
+ok    identity differs from liuqin
+ok    identity differs from nx809j
+ok    identity differs from oriole
+ok    identity differs from p3mini
+ok    identity differs from pissarro
+ok    identity differs from pong
+ok    identity differs from pudding
+ok    identity differs from roadstr
+ok    identity differs from rtwo
+ok    identity differs from tb373fu
+ok    identity differs from vili
+ok    Image carries this device tree
+ok    no added board checks in drivers
+ok    no added textually included code
+ok    no added module parameters that enable hardware
+ok    no added .inc files
+[exit 0]
+
+Comparison against the booted v111 kernel using its original UTS and
+built-in cpio timestamps for the relink. The object directory was copied
+using reflinks. The two changed DTS inputs were recompiled by make.
+Only GNU build ID differs, length 20 offset 34562248 image length 50448896
+Identical .config
+Identical Module.symvers
+Identical System.map
+Identical usr/initramfs_data.cpio
+Identical .tmp_vmlinux1.btf.o
+Identical arch/arm64/boot/dts/qcom/sm8350-oneplus-lemonadep.dtb
+952 kernel module objects compared, 0 different
